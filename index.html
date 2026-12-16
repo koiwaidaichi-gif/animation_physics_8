@@ -165,9 +165,6 @@
             <span id="law-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
               第1法則：楕円軌道の法則
             </span>
-            <span id="pass-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 hidden">
-              近日点 通過中！
-            </span>
             <span id="clock-readout" class="text-xs font-mono text-slate-400 px-2">
               t = 0.00 yr
             </span>
@@ -601,7 +598,6 @@
       const canvasStage = document.getElementById('canvas-stage');
 
       const lawBadge = document.getElementById('law-badge');
-      const passBadge = document.getElementById('pass-badge');
       const clockReadout = document.getElementById('clock-readout');
       const legendF2 = document.getElementById('legend-f2');
       const canvasHud = document.getElementById('canvas-hud');
@@ -871,7 +867,6 @@
           canvasStage.className = 'relative w-full h-[440px] sm:h-[520px] md:h-[580px] lg:h-[540px] xl:h-[560px] bg-abyss select-none';
           canvasHud.classList.add('hidden');
           legendF2.classList.add('hidden');
-          passBadge.classList.add('hidden');
           refreshLaw3UI();
         } else {
           canvasColumn.className = 'lg:col-span-8 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
@@ -1547,23 +1542,6 @@
         const theta = trueAnomalyFromMean(M, e);
         const kin = motionKinematicsAU(a, e, theta);
         const planetPx = toPx(kin.pos.x, kin.pos.y);
-
-        // 近日点・遠日点通過バッジ表示
-        const wrappedTheta = ((theta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const nearPeri = wrappedTheta < 0.22 || wrappedTheta > Math.PI * 2 - 0.22;
-        const nearAph = Math.abs(wrappedTheta - Math.PI) < 0.22;
-
-        if (nearPeri) {
-          passBadge.classList.remove('hidden');
-          passBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40';
-          passBadge.textContent = '近日点 通過中（最速）';
-        } else if (nearAph) {
-          passBadge.classList.remove('hidden');
-          passBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-500/40';
-          passBadge.textContent = '遠日点 通過中（最遅）';
-        } else {
-          passBadge.classList.add('hidden');
-        }
 
         // 動径 r（太陽と惑星を結ぶ線分）
         if (showRad) {
