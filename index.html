@@ -157,7 +157,7 @@
     <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- アニメーションキャンバス領域 -->
-      <section id="canvas-column" class="lg:col-span-7 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl">
+      <section id="canvas-column" class="lg:col-span-8 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl">
 
         <!-- キャンバス上部コントロールバー -->
         <div class="px-4 py-3 border-b border-slate-800/80 bg-abyss/70 flex flex-wrap items-center justify-between gap-2.5">
@@ -201,7 +201,7 @@
         </div>
 
         <!-- 大型レスポンシブCanvas -->
-        <div id="canvas-stage" class="relative w-full h-[430px] sm:h-[500px] md:h-[540px] xl:h-[580px] bg-abyss select-none">
+        <div id="canvas-stage" class="relative w-full h-[460px] sm:h-[540px] md:h-[620px] lg:h-[580px] xl:h-[620px] bg-abyss select-none">
           <canvas id="kepler-canvas" class="w-full h-full block"></canvas>
 
           <!-- 左上：凡例 -->
@@ -239,7 +239,7 @@
       </section>
 
       <!-- 右側コントロールパネル -->
-      <section id="controls-column" class="lg:col-span-5 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4">
+      <section id="controls-column" class="lg:col-span-4 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4">
 
         <!-- 第1法則コントロール -->
         <div id="panel-law1" class="space-y-4">
@@ -864,19 +864,19 @@
           el.classList.toggle('hidden', key !== mode);
         });
 
-        // 第1・第2法則は大型キャンバス重視（7:5 / 8:4）、第3法則はバランス配置（7:5 / 6:6）
+        // 第1・第2法則は大型キャンバス重視（8:4）、第3法則はバランス配置（7:5）
         if (mode === 'law3') {
           canvasColumn.className = 'lg:col-span-7 xl:col-span-7 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
           controlsColumn.className = 'lg:col-span-5 xl:col-span-5 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
-          canvasStage.className = 'relative w-full h-[400px] sm:h-[460px] md:h-[500px] xl:h-[520px] bg-abyss select-none';
+          canvasStage.className = 'relative w-full h-[440px] sm:h-[520px] md:h-[580px] lg:h-[540px] xl:h-[560px] bg-abyss select-none';
           canvasHud.classList.add('hidden');
           legendF2.classList.add('hidden');
           passBadge.classList.add('hidden');
           refreshLaw3UI();
         } else {
-          canvasColumn.className = 'lg:col-span-7 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
-          controlsColumn.className = 'lg:col-span-5 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
-          canvasStage.className = 'relative w-full h-[430px] sm:h-[500px] md:h-[540px] xl:h-[580px] bg-abyss select-none';
+          canvasColumn.className = 'lg:col-span-8 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
+          controlsColumn.className = 'lg:col-span-4 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
+          canvasStage.className = 'relative w-full h-[460px] sm:h-[540px] md:h-[620px] lg:h-[580px] xl:h-[620px] bg-abyss select-none';
           canvasHud.classList.remove('hidden');
           legendF2.classList.toggle('hidden', mode !== 'law1');
           hudArealRow.classList.toggle('hidden', mode !== 'law2');
@@ -1374,9 +1374,12 @@
         const rMax = a * (1 + e);
         const b = a * Math.sqrt(Math.max(0.02, 1 - e * e));
 
-        // 水平方向は遠日点〜近日点（直径 2*rMax）がキャンバス幅にしっかり収まるスケール
-        const availW = viewW * 0.80;
-        const availH = viewH * 0.78;
+        // タブレット等の画面サイズでも軌道が大きく見やすい描画比率
+        const isTabletViewport = viewW >= 640 && viewW <= 1180;
+        const widthRatio = isTabletViewport ? 0.86 : 0.80;
+        const heightRatio = isTabletViewport ? 0.84 : 0.78;
+        const availW = viewW * widthRatio;
+        const availH = viewH * heightRatio;
         const horizScale = availW / Math.max(0.6, 2 * rMax);
 
         // 垂直方向は短径 2*b が潰れて極小にならないよう、離心率が高いときは緩やかに補正しつつ縦幅も確保
@@ -1385,11 +1388,8 @@
 
         // 離心率が高いほど軌道全体が小さくならないようにフィット係数を引き上げる
         const eccentricityBoost = 1 + 0.24 * Math.pow(e, 1.35);
-        const pxPerAU = Math.min(horizScale * 1.12, vertScale) * eccentricityBoost;
-
-        const rx = a * pxPerAU;
-        const ry = Math.max(38, b * pxPerAU); // 短径の最小高さを確保し潰れ防止
-
+        const tabletBoost = isTabletViewport ? 1.08 : 1.0;
+        const pxPerAU = Math.min(horizScale * 1.12, vertScale) * eccentricityBoost * tabletBoost;
         // 楕円中心をキャンバス中央付近に配置し、太陽 F1 は中心から +a*e*pxPerAU 右側（近日点側）に配置
         const ellCenterX = viewW * 0.50;
         const ellCenterY = viewH * 0.52;
@@ -1408,6 +1408,8 @@
           x: ellCenterX,
           y: ellCenterY,
         };
+        const rx = a * pxPerAU;
+        const ry = b * pxPerAU;
 
         // 第2法則：手動記録された扇形（ΔS）を描画
         if (sectors.length > 0) {
@@ -1607,8 +1609,9 @@
         // 全画面表示時でも軌道リングの大きさとラベル視認性を保つための基準サイズ計算
         const referenceW = Math.min(viewW, 1180);
         const referenceH = Math.min(viewH, 680);
-        const safeMarginX = Math.max(110, referenceW * 0.14);
-        const safeMarginY = Math.max(76, referenceH * 0.12);
+        const isTabletViewport = viewW >= 640 && viewW <= 1180;
+        const safeMarginX = isTabletViewport ? Math.max(82, referenceW * 0.11) : Math.max(110, referenceW * 0.14);
+        const safeMarginY = isTabletViewport ? Math.max(60, referenceH * 0.10) : Math.max(76, referenceH * 0.12);
         const usableHalfW = Math.max(140, referenceW * 0.5 - safeMarginX);
         const usableHalfH = Math.max(130, referenceH * 0.52 - safeMarginY);
         const maxPx = Math.min(usableHalfW, usableHalfH);
