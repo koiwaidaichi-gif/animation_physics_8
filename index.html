@@ -32,50 +32,50 @@
       color-scheme: dark;
     }
 
-    body {
-      background-color: #040814;
-      color: #f1f5f9;
-      font-family: "Noto Sans JP", "Inter", sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* カスタムレンジスライダー */
+    /* カスタムレンジスライダー（タブレットでも指で操作しやすいサイズ） */
     input[type="range"].astro-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 8px;
       border-radius: 9999px;
-      background: rgba(148, 163, 184, 0.22);
+      background: rgba(148, 163, 184, 0.25);
       outline: none;
+      touch-action: pan-y;
     }
 
     input[type="range"].astro-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #38bdf8;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      border: 3px solid #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    input[type="range"].astro-slider::-webkit-slider-thumb:hover {
+    input[type="range"].astro-slider::-webkit-slider-thumb:hover,
+    input[type="range"].astro-slider::-webkit-slider-thumb:active {
       transform: scale(1.12);
       background: #7dd3fc;
     }
 
     input[type="range"].astro-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #38bdf8;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      border: 3px solid #e0f2fe;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
       cursor: pointer;
+    }
+
+    button,
+    label {
+      touch-action: manipulation;
     }
 
     /* 数学表記の微調整 */
@@ -125,7 +125,7 @@
         <button
           id="tab-law1"
           type="button"
-          class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25"
+          class="px-3 sm:px-4 py-2.5 md:py-3 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25"
         >
           <span>第1法則</span>
           <span class="hidden sm:inline font-normal opacity-85">楕円軌道</span>
@@ -133,7 +133,7 @@
         <button
           id="tab-law2"
           type="button"
-          class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula"
+          class="px-3 sm:px-4 py-2.5 md:py-3 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula"
         >
           <span>第2法則</span>
           <span class="hidden sm:inline font-normal opacity-85">面積速度一定</span>
@@ -141,7 +141,7 @@
         <button
           id="tab-law3"
           type="button"
-          class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula"
+          class="px-3 sm:px-4 py-2.5 md:py-3 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula"
         >
           <span>第3法則</span>
           <span class="hidden sm:inline font-normal opacity-85">調和の法則</span>
@@ -153,14 +153,14 @@
   <!-- メインコンテンツ -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-6">
 
-    <!-- ワークスペース：第1・第2法則は大型キャンバス優先レイアウト（8列 : 4列）、第3法則はバランス配置（7列 : 5列） -->
-    <div id="workspace-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+    <!-- ワークスペース：タブレット横画面や大画面で操作しやすいグリッド比率 -->
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- アニメーションキャンバス領域 -->
-      <section id="canvas-column" class="xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl">
+      <section id="canvas-column" class="lg:col-span-7 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl">
 
         <!-- キャンバス上部コントロールバー -->
-        <div class="px-4 py-2.5 border-b border-slate-800/80 bg-abyss/70 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="px-4 py-3 border-b border-slate-800/80 bg-abyss/70 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span id="law-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
               第1法則：楕円軌道の法則
@@ -176,15 +176,15 @@
           <div class="flex flex-wrap items-center gap-2">
             <!-- 再生速度切替 -->
             <div class="flex items-center bg-cosmos border border-slate-700/80 rounded-lg p-0.5 text-xs font-mono" role="group" aria-label="再生速度">
-              <button type="button" data-speed="0.5" class="speed-btn px-2 py-1 rounded-md text-slate-300 hover:text-white cursor-pointer transition">0.5x</button>
-              <button type="button" data-speed="1" class="speed-btn px-2 py-1 rounded-md bg-sky-500 text-slate-950 font-bold cursor-pointer transition">1x</button>
-              <button type="button" data-speed="2" class="speed-btn px-2 py-1 rounded-md text-slate-300 hover:text-white cursor-pointer transition">2x</button>
+              <button type="button" data-speed="0.5" class="speed-btn px-2.5 py-2 rounded-md text-slate-300 hover:text-white cursor-pointer transition">0.5x</button>
+              <button type="button" data-speed="1" class="speed-btn px-2.5 py-2 rounded-md bg-sky-500 text-slate-950 font-bold cursor-pointer transition">1x</button>
+              <button type="button" data-speed="2" class="speed-btn px-2.5 py-2 rounded-md text-slate-300 hover:text-white cursor-pointer transition">2x</button>
             </div>
 
             <button
               id="btn-play-toggle"
               type="button"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer flex items-center gap-1.5 shadow-sm"
             >
               <span id="play-icon">❚❚</span>
               <span id="play-text">一時停止</span>
@@ -193,7 +193,7 @@
             <button
               id="btn-reset-all"
               type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-nebula hover:bg-horizon text-slate-200 border border-slate-700 transition cursor-pointer"
+              class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-nebula hover:bg-horizon text-slate-200 border border-slate-700 transition cursor-pointer"
             >
               リセット
             </button>
@@ -201,7 +201,7 @@
         </div>
 
         <!-- 大型レスポンシブCanvas -->
-        <div id="canvas-stage" class="relative w-full h-[430px] sm:h-[520px] xl:h-[580px] bg-abyss select-none">
+        <div id="canvas-stage" class="relative w-full h-[430px] sm:h-[500px] md:h-[540px] xl:h-[580px] bg-abyss select-none">
           <canvas id="kepler-canvas" class="w-full h-full block"></canvas>
 
           <!-- 左上：凡例 -->
@@ -239,7 +239,7 @@
       </section>
 
       <!-- 右側コントロールパネル -->
-      <section id="controls-column" class="xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4">
+      <section id="controls-column" class="lg:col-span-5 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4">
 
         <!-- 第1法則コントロール -->
         <div id="panel-law1" class="space-y-4">
@@ -306,13 +306,13 @@
           </div>
 
           <!-- 表示切替オプション -->
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center gap-2 bg-abyss/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer hover:border-slate-700">
-              <input id="chk-foci-axes" type="checkbox" checked class="accent-sky-400 rounded" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <label class="flex items-center gap-2.5 bg-abyss/70 border border-slate-800 rounded-xl px-3.5 py-3 cursor-pointer hover:border-slate-700">
+              <input id="chk-foci-axes" type="checkbox" checked class="w-4 h-4 accent-sky-400 rounded" />
               <span>焦点・長短軸を表示</span>
             </label>
-            <label class="flex items-center gap-2 bg-abyss/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer hover:border-slate-700">
-              <input id="chk-radii-labels" type="checkbox" checked class="accent-sky-400 rounded" />
+            <label class="flex items-center gap-2.5 bg-abyss/70 border border-slate-800 rounded-xl px-3.5 py-3 cursor-pointer hover:border-slate-700">
+              <input id="chk-radii-labels" type="checkbox" checked class="w-4 h-4 accent-sky-400 rounded" />
               <span>近日点・遠日点ラベル</span>
             </label>
           </div>
@@ -326,12 +326,12 @@
               第2法則：面積速度一定の検証
             </h2>
             <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-              一定時間 <span class="font-mono text-amber-300">Δt</span> ごとに太陽と惑星を結ぶ線分が描く扇形（面積 <span class="font-mono text-emerald-300">ΔS</span>）を自動記録します。近日点と遠日点での扇形の形と面積を比べてみましょう。
+              一定時間 <span class="font-mono text-amber-300">Δt</span> ごとに太陽と惑星を結ぶ線分が描く扇形（面積 <span class="font-mono text-emerald-300">ΔS</span>）を手動で記録できます。近日点と遠日点での扇形の形と面積を比べてみましょう。
             </p>
           </div>
 
           <!-- 離心率スライダー -->
-          <div class="bg-abyss/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="bg-abyss/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
             <div class="flex justify-between items-center text-xs sm:text-sm">
               <label for="slider-e2" class="font-medium text-slate-200">
                 離心率 <span class="font-mono text-sky-300">(e)</span>
@@ -342,7 +342,7 @@
           </div>
 
           <!-- 扇形の時間間隔 Δt -->
-          <div class="bg-abyss/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
+          <div class="bg-abyss/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
             <div class="flex justify-between items-center text-xs sm:text-sm">
               <label for="slider-dt2" class="font-medium text-slate-200">
                 扇形の時間間隔 <span class="font-mono text-amber-300">(Δt)</span>
@@ -353,36 +353,36 @@
           </div>
 
           <!-- 近日点・遠日点扇形比較ボタン＆扇形クリア -->
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             <button
               id="btn-sector-peri"
               type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 transition cursor-pointer"
+              class="px-3 py-3 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 transition cursor-pointer"
             >
               近日点付近の Δt 扇形
             </button>
             <button
               id="btn-sector-aph"
               type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/40 transition cursor-pointer"
+              class="px-3 py-3 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/40 transition cursor-pointer"
             >
               遠日点付近の Δt 扇形
             </button>
           </div>
 
           <!-- 手動扇形記録ボタン（始点マーク＆Δt確定） -->
-          <div class="grid grid-cols-2 gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             <button
               id="btn-mark-start"
               type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-amber-200 border border-amber-500/30 transition cursor-pointer"
+              class="px-3 py-3 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-amber-200 border border-amber-500/30 transition cursor-pointer"
             >
               ① 現在位置を始点マーク
             </button>
             <button
               id="btn-record-sector"
               type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer"
+              class="px-3 py-3 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer"
             >
               ② Δt 扇形を記録
             </button>
@@ -392,20 +392,20 @@
             <button
               id="btn-clear-sectors"
               type="button"
-              class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-slate-200 border border-slate-700 transition cursor-pointer"
+              class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-slate-200 border border-slate-700 transition cursor-pointer"
             >
               扇形をクリア
             </button>
           </div>
 
           <!-- ベクトル・動径表示切替 -->
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <label class="flex items-center gap-2 bg-abyss/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
-              <input id="chk-vel-vec" type="checkbox" checked class="accent-emerald-400 rounded" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <label class="flex items-center gap-2.5 bg-abyss/70 border border-slate-800 rounded-xl px-3.5 py-3 cursor-pointer">
+              <input id="chk-vel-vec" type="checkbox" checked class="w-4 h-4 accent-emerald-400 rounded" />
               <span>速度ベクトル v</span>
             </label>
-            <label class="flex items-center gap-2 bg-abyss/70 border border-slate-800 rounded-lg px-3 py-2 cursor-pointer">
-              <input id="chk-rad-line" type="checkbox" checked class="accent-amber-400 rounded" />
+            <label class="flex items-center gap-2.5 bg-abyss/70 border border-slate-800 rounded-xl px-3.5 py-3 cursor-pointer">
+              <input id="chk-rad-line" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded" />
               <span>動径 r を強調</span>
             </label>
           </div>
@@ -855,8 +855,8 @@
         Object.entries(tabButtons).forEach(([key, btn]) => {
           const active = key === mode;
           btn.className = active
-            ? 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25'
-            : 'px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula';
+            ? 'px-3 sm:px-4 py-2.5 md:py-3 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25'
+            : 'px-3 sm:px-4 py-2.5 md:py-3 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-nebula';
         });
 
         // コントロールパネル表示切替
@@ -864,19 +864,19 @@
           el.classList.toggle('hidden', key !== mode);
         });
 
-        // 第1・第2法則は大型キャンバス重視（8:4）、第3法則はバランス配置（7:5）
+        // 第1・第2法則は大型キャンバス重視（7:5 / 8:4）、第3法則はバランス配置（7:5 / 6:6）
         if (mode === 'law3') {
-          canvasColumn.className = 'xl:col-span-7 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
-          controlsColumn.className = 'xl:col-span-5 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
-          canvasStage.className = 'relative w-full h-[400px] sm:h-[470px] xl:h-[520px] bg-abyss select-none';
+          canvasColumn.className = 'lg:col-span-7 xl:col-span-7 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
+          controlsColumn.className = 'lg:col-span-5 xl:col-span-5 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
+          canvasStage.className = 'relative w-full h-[400px] sm:h-[460px] md:h-[500px] xl:h-[520px] bg-abyss select-none';
           canvasHud.classList.add('hidden');
           legendF2.classList.add('hidden');
           passBadge.classList.add('hidden');
           refreshLaw3UI();
         } else {
-          canvasColumn.className = 'xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
-          controlsColumn.className = 'xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
-          canvasStage.className = 'relative w-full h-[430px] sm:h-[520px] xl:h-[580px] bg-abyss select-none';
+          canvasColumn.className = 'lg:col-span-7 xl:col-span-8 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl';
+          controlsColumn.className = 'lg:col-span-5 xl:col-span-4 flex flex-col bg-cosmos border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-xl justify-between gap-4';
+          canvasStage.className = 'relative w-full h-[430px] sm:h-[500px] md:h-[540px] xl:h-[580px] bg-abyss select-none';
           canvasHud.classList.remove('hidden');
           legendF2.classList.toggle('hidden', mode !== 'law1');
           hudArealRow.classList.toggle('hidden', mode !== 'law2');
@@ -933,8 +933,8 @@
           speedButtons.forEach((b) => {
             const isSel = parseFloat(b.getAttribute('data-speed')) === val;
             b.className = isSel
-              ? 'speed-btn px-2 py-1 rounded-md bg-sky-500 text-slate-950 font-bold cursor-pointer transition'
-              : 'speed-btn px-2 py-1 rounded-md text-slate-300 hover:text-white cursor-pointer transition';
+              ? 'speed-btn px-2.5 py-2 rounded-md bg-sky-500 text-slate-950 font-bold cursor-pointer transition'
+              : 'speed-btn px-2.5 py-2 rounded-md text-slate-300 hover:text-white cursor-pointer transition';
           });
         });
       });
@@ -1030,12 +1030,12 @@
         if (markedStartM !== null) {
           btnMarkStart.textContent = '始点マーク済（再指定）';
           btnMarkStart.className =
-            'px-2.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/50 transition cursor-pointer';
+            'px-3 py-3 rounded-xl text-xs font-semibold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/50 transition cursor-pointer';
           btnRecordSector.textContent = 'マーク位置から Δt 確定';
         } else {
           btnMarkStart.textContent = '① 現在位置を始点マーク';
           btnMarkStart.className =
-            'px-2.5 py-2 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-amber-200 border border-amber-500/30 transition cursor-pointer';
+            'px-3 py-3 rounded-xl text-xs font-semibold bg-nebula hover:bg-horizon text-amber-200 border border-amber-500/30 transition cursor-pointer';
           btnRecordSector.textContent = '② Δt 扇形を記録';
         }
 
